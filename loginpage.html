@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Pranil Sakpal</title>
+  <link rel="stylesheet" href="loginstyle.css">
+</head>
+<body>
+  <main class="page-wrap">
+    <div class="login-card" role="region" aria-labelledby="login-title">
+      <h2 id="login-title">Login</h2>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <label for="loginId">Login ID</label>
+        <input id="loginId" name="loginId" type="text" placeholder="Enter your login id" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter your password" required>
+
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </div>
+
+    <!-- Popup overlay -->
+    <div id="popup" class="popup" aria-live="polite" role="status" hidden>
+      <div class="popup-card">
+        <h3 id="popup-message">Welcome!</h3>
+      </div>
+    </div>
+
+    <!-- Firecrackers left and right -->
+    <div id="fireworks-left" class="fireworks left" aria-hidden="true">
+      <!-- particles generated in CSS via spans -->
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div id="fireworks-right" class="fireworks right" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+  </main>
+
+  <footer class="login-footer gradient-rect">
+    <p>&copy; 2025 Pranil Sakpal. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const popup = document.getElementById('popup');
+    const popupMessage = document.getElementById('popup-message');
+    const fireworksLeft = document.getElementById('fireworks-left');
+    const fireworksRight = document.getElementById('fireworks-right');
+
+    function showCelebration(name){
+      popupMessage.textContent = name ? `Welcome, ${name}!` : 'Welcome!';
+      popup.hidden = false;
+      popup.classList.add('visible');
+
+      // trigger fireworks
+      fireworksLeft.classList.add('explode');
+      fireworksRight.classList.add('explode');
+
+      // Remove after animation
+      setTimeout(()=>{
+        fireworksLeft.classList.remove('explode');
+        fireworksRight.classList.remove('explode');
+      }, 1600);
+
+      // hide popup after a short delay
+      setTimeout(()=>{
+        popup.classList.remove('visible');
+        popup.hidden = true;
+      }, 2200);
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      // Simple client-side validation
+      const id = document.getElementById('loginId').value.trim();
+      const pwd = document.getElementById('password').value;
+      if(!id || !pwd){
+        // optionally show error
+        alert('Please enter both login ID and password.');
+        return;
+      }
+
+      // Simulate authentication success and show celebration
+      showCelebration(id.split('@')[0] || id);
+
+      // optionally: clear the fields
+      // form.reset();
+    });
+  </script>
+</body>
+</html>
